@@ -1,19 +1,55 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="graphql-cost-guardian — Analyze and limit the cost of GraphQL queries using configurable field costs" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="graphql-cost-guardian — Analyze and limit the cost of GraphQL queries using configurable field costs"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Analyze and limit the cost of GraphQL queries using configurable field costs</strong></p>
+<p align="center">
+  <strong
+    >Analyze and limit the cost of GraphQL queries using configurable field
+    costs</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/graphql-cost-guardian/actions/workflows/main.yml"><img src="https://github.com/mstuart/graphql-cost-guardian/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/graphql-cost-guardian"><img src="https://img.shields.io/npm/v/graphql-cost-guardian?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/graphql-cost-guardian"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/graphql-cost-guardian"><img src="https://socket.dev/api/badge/npm/package/graphql-cost-guardian" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
+  <a
+    href="https://github.com/mstuart/graphql-cost-guardian/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/graphql-cost-guardian/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/graphql-cost-guardian"
+    ><img
+      src="https://img.shields.io/npm/v/graphql-cost-guardian?label=npm"
+      alt="npm"
+    ></a
+  >
+  <a href="https://deepwiki.com/mstuart/graphql-cost-guardian"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/graphql-cost-guardian"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/graphql-cost-guardian"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,9 +59,10 @@ npm install graphql-cost-guardian graphql
 ## Usage
 
 ```js
-import analyzeCost from 'graphql-cost-guardian';
+import analyzeCost from "graphql-cost-guardian";
 
-const result = analyzeCost(`
+const result = analyzeCost(
+  `
 	query {
 		users {
 			name
@@ -37,11 +74,13 @@ const result = analyzeCost(`
 			}
 		}
 	}
-`, {
-	fieldCosts: {'Query.users': 10},
-	maxCost: 100,
-	maxDepth: 5,
-});
+`,
+  {
+    fieldCosts: { "Query.users": 10 },
+    maxCost: 100,
+    maxDepth: 5,
+  }
+);
 
 console.log(result.cost);
 // => 14
@@ -53,13 +92,13 @@ console.log(result.depth);
 ### Middleware
 
 ```js
-import {createCostMiddleware} from 'graphql-cost-guardian';
+import { createCostMiddleware } from "graphql-cost-guardian";
 
 const analyze = createCostMiddleware({
-	maxCost: 500,
-	maxDepth: 10,
-	defaultCost: 1,
-	listCostFactor: 10,
+  maxCost: 500,
+  maxDepth: 10,
+  defaultCost: 1,
+  listCostFactor: 10,
 });
 
 // Use in your GraphQL server middleware

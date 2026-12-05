@@ -1,3 +1,4 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: These declarations mirror the public error exports in the package entry point.
 import type { DocumentNode } from "graphql";
 
 export interface AnalyzeCostOptions {
