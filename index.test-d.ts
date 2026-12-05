@@ -1,7 +1,8 @@
-import { type DocumentNode, parse } from "graphql";
+import type { DocumentNode } from "graphql";
+import { parse } from "graphql";
 import { expectError, expectType } from "tsd";
+import type { CostAnalysis } from "./index.js";
 import analyzeCost, {
-  type CostAnalysis,
   CostExceededError,
   createCostMiddleware,
   DepthExceededError,

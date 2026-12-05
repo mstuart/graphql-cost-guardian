@@ -1,3 +1,4 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: Keep the two public errors together in the package entry point.
 import { Kind, parse } from "graphql";
 
 export class CostExceededError extends Error {
